@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Days Between Dates Calculator &amp; Add Days to a Date | DayCat AI</title>
+<meta name="description" content="Free date calculator: count the days, weeks and weekdays between two dates, or add days, weeks, months or years to a date.">
+<link rel="canonical" href="https://daycat.vigor1980.com/date-calculator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DayCat AI">
+<meta property="og:title" content="Days Between Dates Calculator &amp; Add Days to a Date | DayCat AI"><meta property="og:description" content="Free date calculator: count the days, weeks and weekdays between two dates, or add days, weeks, months or years to a date.">
+<meta property="og:url" content="https://daycat.vigor1980.com/date-calculator/"><meta property="og:image" content="https://daycat.vigor1980.com/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2178FA">
+<link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Date calculator", "url": "https://daycat.vigor1980.com/date-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it count the start and end day?", "acceptedAnswer": {"@type": "Answer", "text": "By default it counts the days between the two dates (the end date minus the start date). Tick “Include the end day” to count both days, which is how many people count trip or contract length."}}, {"@type": "Question", "name": "How are months added?", "acceptedAnswer": {"@type": "Answer", "text": "Adding months keeps the same day of the month. If that day doesn't exist (for example January 31 plus one month), the result is the last day of the month (February 28 or 29)."}}, {"@type": "Question", "name": "Are holidays excluded from weekdays?", "acceptedAnswer": {"@type": "Answer", "text": "No. Weekdays are Monday to Friday. Public holidays differ by country, so they aren't removed."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://daycat.vigor1980.com/"}, {"@type": "ListItem", "position": 2, "name": "Date Calculator", "item": "https://daycat.vigor1980.com/date-calculator/"}]}</script>
+</head><body><main>
+<header><a class="brand" href="/"><img src="/icon.png" alt="" width="28" height="28">DayCat AI</a><nav><a href="/countdown/">Countdown</a><a href="/date-calculator/">Date Calculator</a><a href="/guides/">Guides</a><a href="/support/">Support</a></nav></header>
+<h1>Date calculator</h1><p class="lead">Days between two dates, or a date plus days, weeks, months or years.</p>
+<h2>Days between dates</h2><form class="tool"><label>Start<input id="dc-a" type="date"></label><label>End<input id="dc-b" type="date"></label>
+<label class="check"><input id="dc-inc" type="checkbox"> Include the end day</label></form><p id="dc-out1" class="result" aria-live="polite"></p>
+<h2>Add to a date</h2><form class="tool"><label>Date<input id="dc-start" type="date"></label><label>Add<input id="dc-n" type="number" value="30" step="1"></label>
+<label>Unit<select id="dc-unit"><option>days</option><option>weeks</option><option>months</option><option>years</option></select></label></form>
+<p id="dc-out2" class="result" aria-live="polite"></p>
+<section class="cta"><h2>Never miss the date</h2><p>Save it in DayCat AI and get reminded 30, 7 or 1 day before. Repeats every month or year automatically.</p><span class="badge">Coming soon to the App Store</span></section>
+<section><h2>Questions</h2><details><summary>Does it count the start and end day?</summary><p>By default it counts the days between the two dates (the end date minus the start date). Tick “Include the end day” to count both days, which is how many people count trip or contract length.</p></details><details><summary>How are months added?</summary><p>Adding months keeps the same day of the month. If that day doesn&#x27;t exist (for example January 31 plus one month), the result is the last day of the month (February 28 or 29).</p></details><details><summary>Are holidays excluded from weekdays?</summary><p>No. Weekdays are Monday to Friday. Public holidays differ by country, so they aren&#x27;t removed.</p></details></section><script>
+(function(){
+const a=document.getElementById('dc-a'),b=document.getElementById('dc-b'),inc=document.getElementById('dc-inc'),o1=document.getElementById('dc-out1');
+const s=document.getElementById('dc-start'),n=document.getElementById('dc-n'),u=document.getElementById('dc-unit'),o2=document.getElementById('dc-out2');
+const iso=x=>x.toISOString().slice(0,10), parse=v=>{const [y,m,d]=v.split('-').map(Number);return new Date(Date.UTC(y,m-1,d));};
+const today=new Date(); const t=iso(new Date(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())));
+if(!a.value)a.value=t; if(!b.value){const x=parse(t);x.setUTCDate(x.getUTCDate()+90);b.value=iso(x);} if(!s.value)s.value=t;
+function diff(){ if(!a.value||!b.value)return; let d=Math.round((parse(b.value)-parse(a.value))/86400000); const sign=d<0?-1:1; let abs=Math.abs(d)+(inc.checked?1:0);
+ let wd=0; const st=parse(d<0?b.value:a.value); for(let i=0;i<Math.abs(d)+(inc.checked?1:0);i++){const x=new Date(st);x.setUTCDate(st.getUTCDate()+i);const w=x.getUTCDay();if(w!==0&&w!==6)wd++;}
+ const weeks=Math.floor(abs/7), rem=abs%7;
+ o1.innerHTML='<span class="big">'+abs+'</span> day'+(abs===1?'':'s')+(sign<0?' (the second date is earlier)':'')+'<br><span class="muted">'+weeks+' week'+(weeks===1?'':'s')+(rem?' and '+rem+' day'+(rem===1?'':'s'):'')+' · '+wd+' weekdays (Mon–Fri)</span>'; }
+function add(){ if(!s.value)return; const x=parse(s.value); const k=parseInt(n.value||'0',10);
+ if(u.value==='days')x.setUTCDate(x.getUTCDate()+k); else if(u.value==='weeks')x.setUTCDate(x.getUTCDate()+7*k);
+ else { const day=x.getUTCDate(); const months=u.value==='months'?k:12*k; x.setUTCDate(1); x.setUTCMonth(x.getUTCMonth()+months);
+   const last=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)).getUTCDate(); x.setUTCDate(Math.min(day,last)); }
+ o2.innerHTML='<span class="big">'+x.toLocaleDateString(undefined,{weekday:'short',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})+'</span>'; }
+[a,b,inc].forEach(e=>e.addEventListener('input',diff)); [s,n,u].forEach(e=>e.addEventListener('input',add)); diff(); add();
+})();
+</script>
+<footer>© 2026 VIGOR1980 LLC · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="/support/">Support</a></footer>
+</main></body></html>

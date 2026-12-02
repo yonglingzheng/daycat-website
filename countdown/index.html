@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countdown Timer to Any Date — Free Online Day Counter | DayCat AI</title>
+<meta name="description" content="Free online countdown: see how many days until any date, with a live timer and a shareable link. Works in your browser, no sign-up.">
+<link rel="canonical" href="https://daycat.vigor1980.com/countdown/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DayCat AI">
+<meta property="og:title" content="Countdown Timer to Any Date — Free Online Day Counter | DayCat AI"><meta property="og:description" content="Free online countdown: see how many days until any date, with a live timer and a shareable link. Works in your browser, no sign-up.">
+<meta property="og:url" content="https://daycat.vigor1980.com/countdown/"><meta property="og:image" content="https://daycat.vigor1980.com/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2178FA">
+<link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Countdown to any date", "url": "https://daycat.vigor1980.com/countdown/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How are the days counted?", "acceptedAnswer": {"@type": "Answer", "text": "Days are counted between today's date and the target date in your device's time zone. The day you're counting to isn't included in “days until”. The live timer counts to midnight at the start of the target date."}}, {"@type": "Question", "name": "Can I share a countdown?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Copy the share link. It contains only the name and date you typed. Nothing is stored on our side."}}, {"@type": "Question", "name": "Can I get a reminder before the date?", "acceptedAnswer": {"@type": "Answer", "text": "This page can't send reminders. DayCat AI on iPhone counts down every date and reminds you days or weeks before, and on the day."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://daycat.vigor1980.com/"}, {"@type": "ListItem", "position": 2, "name": "Countdown", "item": "https://daycat.vigor1980.com/countdown/"}]}</script>
+</head><body><main>
+<header><a class="brand" href="/"><img src="/icon.png" alt="" width="28" height="28">DayCat AI</a><nav><a href="/countdown/">Countdown</a><a href="/date-calculator/">Date Calculator</a><a href="/guides/">Guides</a><a href="/support/">Support</a></nav></header>
+<h1>Countdown to any date</h1><p class="lead">How many days until your trip, deadline, birthday or renewal?</p>
+<form id="cd-form" class="tool"><label>What are you counting down to?<input id="cd-title" maxlength="60" placeholder="Trip to Japan"></label>
+<label>Date<input id="cd-date" type="date" required></label></form>
+<p id="cd-out" class="result" aria-live="polite"></p>
+<label class="share">Share link<input id="cd-share" readonly onclick="this.select()"></label>
+<section><h2>Popular countdowns</h2><ul class="links">
+<li><a data-next="12-25">Christmas</a></li><li><a data-next="01-01">New Year</a></li><li><a data-next="02-14">Valentine's Day</a></li>
+<li><a data-next="07-04">Fourth of July</a></li><li><a data-next="10-31">Halloween</a></li></ul></section>
+<section class="cta"><h2>Want a reminder too?</h2><p>DayCat AI counts down every important date on your iPhone and Apple Watch, and reminds you before it matters. Free.</p><span class="badge">Coming soon to the App Store</span></section>
+<section><h2>Questions</h2><details><summary>How are the days counted?</summary><p>Days are counted between today&#x27;s date and the target date in your device&#x27;s time zone. The day you&#x27;re counting to isn&#x27;t included in “days until”. The live timer counts to midnight at the start of the target date.</p></details><details><summary>Can I share a countdown?</summary><p>Yes. Copy the share link. It contains only the name and date you typed. Nothing is stored on our side.</p></details><details><summary>Can I get a reminder before the date?</summary><p>This page can&#x27;t send reminders. DayCat AI on iPhone counts down every date and reminds you days or weeks before, and on the day.</p></details></section><script>
+(function(){
+const f=document.getElementById('cd-form'),t=document.getElementById('cd-title'),d=document.getElementById('cd-date'),o=document.getElementById('cd-out'),s=document.getElementById('cd-share');
+const p=new URLSearchParams(location.search);
+if(p.get('d'))d.value=p.get('d'); if(p.get('t'))t.value=p.get('t');
+if(!d.value){const n=new Date();n.setDate(n.getDate()+30);d.value=n.toISOString().slice(0,10);}
+function tick(){
+ if(!d.value){o.textContent='';return;}
+ const [y,m,dd]=d.value.split('-').map(Number); const target=new Date(y,m-1,dd); const now=new Date();
+ const ms=target-now; const name=t.value.trim()||'your date';
+ const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const days=Math.round((target-today)/86400000);
+ if(days===0){o.innerHTML='<strong>'+esc(name)+'</strong> is today.';}
+ else if(days<0){o.innerHTML='<strong>'+esc(name)+'</strong> was '+(-days)+' day'+(days===-1?'':'s')+' ago.';}
+ else{const h=Math.floor(ms/3600000)%24,mi=Math.floor(ms/60000)%60,se=Math.floor(ms/1000)%60;
+  o.innerHTML='<span class="big">'+days+'</span> day'+(days===1?'':'s')+' until <strong>'+esc(name)+'</strong><br><span class="muted">'+(days-1)+' days, '+h+' h '+mi+' min '+se+' s from now</span>';}
+ const q=new URLSearchParams({t:t.value.trim(),d:d.value}); s.value=location.origin+location.pathname+'?'+q.toString();
+}
+function esc(x){return x.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+f.addEventListener('input',tick); f.addEventListener('submit',e=>{e.preventDefault();tick();}); tick(); setInterval(tick,1000);
+document.querySelectorAll('[data-next]').forEach(a=>{const [m,dd]=a.dataset.next.split('-').map(Number);const n=new Date();let y=n.getFullYear();
+ if(new Date(y,m-1,dd)<new Date(n.getFullYear(),n.getMonth(),n.getDate()))y++; a.href='?t='+encodeURIComponent(a.textContent)+'&d='+y+'-'+String(m).padStart(2,'0')+'-'+String(dd).padStart(2,'0');});
+})();
+</script>
+<footer>© 2026 VIGOR1980 LLC · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="/support/">Support</a></footer>
+</main></body></html>

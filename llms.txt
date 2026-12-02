@@ -1,0 +1,16 @@
+# DayCat AI
+
+> DayCat AI (App Store name "Countdown: DayCat AI") is an iPhone and Apple Watch app by VIGOR1980 LLC for countdowns and reminders: bills, renewals, expiry dates, birthdays and events. Say a sentence and it creates a reminder with title, date, repeat and alerts.
+
+- Free: manual reminders, unlimited countdowns, repeats, multiple alerts, renewals, calendar, widgets, iCloud sync, Apple Watch app. No ads, no subscription, no account.
+- AI Voice Pro: smart voice input. 7-day free trial (never charges), then a one-time $9.99 Lifetime purchase (US price).
+- Privacy: voice is processed on the iPhone and never recorded or uploaded; no analytics or tracking; data stays on the user's devices and their own iCloud.
+
+## Pages
+- [Home](https://daycat.vigor1980.com/)
+- [Countdown to any date](https://daycat.vigor1980.com/countdown/): free online day counter
+- [Date calculator](https://daycat.vigor1980.com/date-calculator/): days between dates, add days/months/years
+- [Guides](https://daycat.vigor1980.com/guides/)
+- [Support](https://daycat.vigor1980.com/support/)
+- [Privacy Policy](https://daycat.vigor1980.com/privacy/)
+- [Terms of Use](https://daycat.vigor1980.com/terms/)

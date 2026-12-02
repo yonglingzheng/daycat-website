@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://daycat.vigor1980.com/sitemap.xml
